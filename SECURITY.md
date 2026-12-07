@@ -22,6 +22,11 @@ the interesting cases are input that makes it panic, loop, or allocate
 without bound, and input that makes a rule report a pass for something it did
 not evaluate.
 
+The library itself does no I/O: it reads no files, opens no network
+connections and sends no telemetry. `tests/architecture.rs` fails the build
+if code under `src/` gains file, network, process, environment, clock or
+console access. A report that shows this is not so is in scope too.
+
 Please include:
 
 - the smallest input or code snippet that shows it

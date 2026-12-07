@@ -1,6 +1,6 @@
 [package]
 name = "imaji-bim"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2021"
 rust-version = "1.75"
 license = "MIT"
@@ -10,6 +10,14 @@ description = "Check an openBIM IFC model against Indonesian SNI requirements an
 readme = "README.md"
 keywords = ["ifc", "bim", "openbim", "sni", "compliance"]
 categories = ["science", "parsing"]
+include = [
+    "/src/**",
+    "/examples/**",
+    "/Cargo.toml",
+    "/README.md",
+    "/CHANGELOG.md",
+    "/LICENSE-MIT",
+]
 
 [lints.rust]
 missing_docs = "warn"
