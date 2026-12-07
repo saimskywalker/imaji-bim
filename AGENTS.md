@@ -9,8 +9,26 @@ breaks one cannot be merged.
 
 A Rust library that will check an openBIM IFC model against Indonesian SNI
 requirements and report what does not comply. Today it is only the report
-types in `src/lib.rs` (`Outcome`, `Finding`, `Report`) and their tests: there
-is no IFC parser and there are no rules yet.
+types (`Outcome`, `Finding`, `Report`) and their tests: there is no IFC parser
+and there are no rules yet.
+
+The library does no I/O, and its modules come in a fixed order: a module may
+use items from modules listed before it, never from one listed after it.
+
+| Path | Holds | I/O |
+|---|---|---|
+| `src/lib.rs` | crate docs, `#![forbid(unsafe_code)]`, module list, re-exports | none |
+| `src/step.rs` | (planned, #1) the STEP reader, over `&[u8]`, never a path | none |
+| `src/report.rs` | `Outcome`, `Finding`, `Report` and their unit tests | none |
+| `tests/` | integration tests and fixture files | tests may read files |
+| `examples/` | `report.rs`, the example shown in the README | prints |
+
+`tests/architecture.rs` enforces this: nothing under `src/` (except a future
+`src/bin/`) may use the file system, network, processes, environment
+variables, threads, the clock or the console, and `LAYERS` there lists the
+module order. A new top-level module goes into `LAYERS` and into this table.
+Public types are re-exported from `src/lib.rs`, so users write
+`imaji_bim::Report`, not `imaji_bim::report::Report`.
 
 Read before you touch:
 
@@ -73,8 +91,9 @@ Stop and ask the person you work for to provide them:
 ## Tests (checked)
 
 - Every change to `src/` comes with a test: a new `#[test]` (unit tests live
-  in the `#[cfg(test)] mod tests` at the end of `src/lib.rs`) or a file under
-  `tests/`. The check looks for an added `#[test]` line or a changed `tests/`
+  in the `#[cfg(test)] mod tests` at the end of the module they test, for
+  example `src/report.rs`) or a file under `tests/`. A test that reads a
+  fixture file goes under `tests/`, since `src/` does no I/O. The check looks for an added `#[test]` line or a changed `tests/`
   file. A bug fix has a test that fails without the fix; check that it does
   before you open the pull request.
 - A new rule has three tests built from literal inputs: an element that

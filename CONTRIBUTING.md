@@ -27,6 +27,16 @@ CI runs exactly these four on `ubuntu-latest` with the stable toolchain.
 Warnings are denied, and that includes `missing_docs`: a new public item
 without a doc comment fails the build.
 
+## Where things go
+
+The library does no I/O. The report types are in `src/report.rs`, and a new
+part (the STEP reader, the rules) gets its own module, re-exported from
+`src/lib.rs`. Unit tests sit at the end of the module they test; tests that
+read fixture files go under `tests/`. `tests/architecture.rs` fails if code
+under `src/` touches files, the network, processes, environment variables,
+threads, the clock or the console, or if a module uses one listed after it in
+`LAYERS`. The layer table in [AGENTS.md](AGENTS.md) explains each module.
+
 ## Pull requests
 
 Every CI check must pass before a pull request can be merged. The `PR rules`
